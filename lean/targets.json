@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024613-6B42-OptimalSpectralMatchingConstantForNormalMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 1$ and $a,b\\in\\mathbb{C}^n$, let $G$ be the matrix with entries $G_{ij}=a_i-b_j$. Determine the exact smallest real constant $c_*$ such that, for every such $n,a,b$,\n$$\n\\min_{\\sigma\\in S_n}\\max_{1\\le i\\le n}|a_i-b_{\\sigma(i)}|\n\\;\\le\\;\nc_*\\min_{W\\in U(n)}\\|W\\circ G\\|_2.\n$$\nHere $\\circ$ is the Hadamard product and $\\|\\cdot\\|_2$ is the operator norm induced by the Euclidean norm. The left side is the minimum of $\\|P\\circ G\\|_2$ over permutation matrices $P$.\n\nGive the value of $c_*$ and prove the uniform bound and its sharpness. For each real $d<c_*$, sharpness requires some $n\\ge 1$, some $a,b\\in\\mathbb{C}^n$, and some $W\\in U(n)$ such that\n$$\nd\\|W\\circ G\\|_2 < \\max_{1\\le i\\le n}|a_i-b_{\\sigma(i)}|\n\\qquad\\text{for every }\\sigma\\in S_n.\n$$",
+          "title": "Optimal constant for spectral matching of normal matrices",
+          "value": "The sharp coefficient measures how much the optimal matching of eigenvalues of complex normal matrices can differ from their operator norm perturbation."
+        },
+        "zh": {
+          "statement": "对任意 $n\\ge 1$ 和 $a,b\\in\\mathbb{C}^n$，令矩阵 $G$ 的条目为 $G_{ij}=a_i-b_j$。求使下式对所有这样的 $n,a,b$ 成立的最小实常数 $c_*$。\n$$\n\\min_{\\sigma\\in S_n}\\max_{1\\le i\\le n}|a_i-b_{\\sigma(i)}|\n\\;\\le\\;\nc_*\\min_{W\\in U(n)}\\|W\\circ G\\|_2.\n$$\n其中 $\\circ$ 表示 Hadamard 积，$\\|\\cdot\\|_2$ 是欧氏范数诱导的算子范数。左端等于 $\\|P\\circ G\\|_2$ 在所有置换矩阵 $P$ 上的最小值。\n\n给出 $c_*$ 的精确值，并证明统一界及其最优性。具体而言，对每个实数 $d<c_*$，须给出某个 $n\\ge 1$、某些 $a,b\\in\\mathbb{C}^n$ 以及某个 $W\\in U(n)$，使得\n$$\nd\\|W\\circ G\\|_2 < \\max_{1\\le i\\le n}|a_i-b_{\\sigma(i)}|\n\\qquad\\text{对所有 }\\sigma\\in S_n\\text{ 成立。}\n$$",
+          "title": "正规矩阵谱匹配的最佳常数",
+          "value": "这一最佳系数衡量复正规矩阵的特征值在最佳匹配下，相对于矩阵算子范数扰动可发生多大的偏移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lei-Hong Zhang",
+          "Ren-Cang Li"
+        ],
+        "locator": "Section Five, printed page nine, the paragraph asking for the smallest uniform constant in Equation One dot Three. The inequality is defined in Section One, printed page two.\n第五节印刷页第九页，询问式一点三最小统一常数的段落。比较不等式见第一节印刷页第二页。",
+        "path": "README.md",
+        "prior_credit": "Zhang and Li state the exact optimization question and credit Ren-Cang Li's earlier Problem One for the broader comparison. They cite A. Townsend's collection for the spectral perturbation problem and cite Bhatia, Davis, McIntosh, and Koosis for prior bounds. The earliest proposer of the exact sharp-constant question has yet to be verified.\nZhang 与 Li 明确重述了这项极值问题，并将更一般的比较问题归于 Ren-Cang Li 早先提出的问题一。两位作者引述 A. Townsend 的问题汇编，并引述 Bhatia、Davis、McIntosh 和 Koosis 的先前界。精确最优常数问题的最早提出者仍待核实。",
+        "revision": "9b9c721b68cc9f6e8057734a07c37c78908d065e",
+        "sha256": "3b470894f9765a50efd3dc8d4fff7bfd1dd6aa77cfccab39a41ea0afdfe73cc4"
+      },
+      "state": "preparing",
+      "target_digest": "3ea6055f9e332f743e59138f970c61d80ad4d1132b6ed672c7a625e0db9f62b0"
+    }
+  }
 }
