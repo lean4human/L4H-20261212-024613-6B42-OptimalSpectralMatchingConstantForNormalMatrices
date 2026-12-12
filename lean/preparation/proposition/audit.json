@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and repeated coordinates are included. The positive dimension condition excludes the empty index set.",
+      "clause": "dimension-and-coordinates",
+      "conclusion": "The expressions compared in the bound are defined for every pair of vectors in every permitted dimension.",
+      "definitions": "Lean represents a complex coordinate vector by a function on the finite index type of the chosen dimension.",
+      "dependencies": "Finite indexing and complex scalars come from Mathlib. No external result is used to state this clause.",
+      "hypotheses": "The dimension is positive and the two vectors have arbitrary complex entries of the same length.",
+      "nonvacuity": "Dimension one supplies valid instances with equal entries as well as instances with a nonzero coordinate difference.",
+      "quantifiers": "The common real coefficient is chosen before the universally quantified dimension and the two coordinate vectors.",
+      "scope_and_credit": "This is the domain of the explicit sharp constant question in section five on printed page nine of Zhang and Li.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident values across the lists yield zero entries, and constant identical lists yield the zero matrix.",
+      "clause": "hadamard-gap",
+      "conclusion": "The result is the Hadamard product with the coordinate difference matrix and has the stated sign and index order.",
+      "definitions": "The complex coordinate difference is multiplied entrywise by the corresponding entry of the matrix.",
+      "dependencies": "This representation needs the usual complex subtraction and multiplication and the finite matrix type.",
+      "hypotheses": "All coordinate differences are allowed, including zero. No rank, reality or modulus restriction is imposed.",
+      "nonvacuity": "Both a one by one nonzero difference and a zero difference occur within the permitted data.",
+      "quantifiers": "For every row and column, the corresponding entry uses the row coordinate from the first list and the column coordinate from the second.",
+      "scope_and_credit": "The entry formula is Zhang and Li’s structured matrix on pages eight and nine. The paper defines the Hadamard product on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix gives only zero output lengths. A one by one matrix gives the modulus of its entry.",
+      "clause": "spectral-norm",
+      "conclusion": "Taking the supremum of these output lengths gives the induced Euclidean operator norm on the specified matrices.",
+      "definitions": "The squared input length is one and the output length is the square root of the sum of squared moduli.",
+      "dependencies": "The definition uses real supremum, square root, finite sums and complex modulus available through Mathlib.",
+      "hypotheses": "The coefficients are complex and the dimension is positive at every use in the target.",
+      "nonvacuity": "The unit sphere contains a coordinate unit vector in positive dimension. The finite-dimensional norm is bounded there.",
+      "quantifiers": "The supremum ranges over the output lengths of the matrix applied to all unit vectors of the given dimension.",
+      "scope_and_credit": "The spectral norm is identified on printed page one and fixed as the norm for the sharp constant question on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is admitted in dimension one and in every larger dimension, including data for which the cost is zero.",
+      "clause": "unitary-matrices",
+      "conclusion": "The domain of the matrix cost is precisely the domain of the unitary minimum in the displayed inequality.",
+      "definitions": "Lean uses the product of the conjugate transpose with the original matrix and compares it to the identity matrix.",
+      "dependencies": "The definition uses Mathlib matrix multiplication, conjugate transpose and the square identity matrix.",
+      "hypotheses": "For square complex matrices, the stated identity is equivalent to membership in the full unitary group.",
+      "nonvacuity": "Identity and permutation matrices give elements of the unitary group in every permitted dimension.",
+      "quantifiers": "The uniform bound ranges over every same-size unitary matrix, and a smaller coefficient can be refuted by one such matrix.",
+      "scope_and_credit": "The unitary domain is the one used for Problem One and Equation One dot Three on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A selected difference may vanish. A minimizing permutation may be tied with other permutations.",
+      "clause": "permutation-cost",
+      "conclusion": "Permuting columns turns the matrix into a diagonal matrix of the matched differences. Its spectral norm is the maximum matched modulus.",
+      "definitions": "The permutation supported matrix has a coordinate difference in the selected column and zero in every other column.",
+      "dependencies": "The Lean expression uses finite permutations and the same spectral norm as the unitary cost.",
+      "hypotheses": "The row map is a bijection of the complete finite index set, so the permutation mask has exactly one selected entry per row and column.",
+      "nonvacuity": "The permutation group contains the identity and is finite, so a minimizing permutation exists for every pair of vectors.",
+      "quantifiers": "Each permutation selects one column in each row and uses each column once. The minimizing permutation is compared with every other permutation.",
+      "scope_and_credit": "This identifies the right side of the paper’s Equation One dot Three with the bottleneck matching expression on the left in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one with unequal coordinates and identity unitary, the bound forces the coefficient to be at least one. The argument uses no division when the unitary cost is zero.",
+      "clause": "uniform-bound",
+      "conclusion": "The permutation minimum is bounded above by the product of the coefficient and each unitary cost. The optimal coefficient is positive, so this is equivalent to the bound against the unitary minimum.",
+      "definitions": "The finite permutation minimum is expressed by comparing the selected permutation to every other permutation. The continuous unitary cost attains its minimum on the compact nonempty unitary group.",
+      "dependencies": "The equivalence of the written minimum and the pointwise form uses attainment, positivity of the coefficient and the spectral norm representation.",
+      "hypotheses": "Each matrix is square and unitary of a positive dimension, and both vectors have complex coordinates at that dimension.",
+      "nonvacuity": "Each instance has both a minimizing permutation and unitary matrices available to test the inequality. Table One of the paper reports a finite uniform upper bound for the same family.",
+      "quantifiers": "One real coefficient precedes all dimensions and all data. For each fixed instance, a minimizing permutation works against every unitary matrix.",
+      "scope_and_credit": "The paper writes the constant times the unitary minimum on the left with the greater than or equal sign. The frozen manuscript writes the same inequality in reverse order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative trial coefficients are included and witnesses may vary with the trial coefficient. The global statement permits limits across dimensions.",
+      "clause": "sharpness",
+      "conclusion": "The strict reverse inequality certifies failure of each smaller coefficient. Together with the uniform bound, it characterizes the least admissible coefficient.",
+      "definitions": "A smaller coefficient fails exactly when its weighted cost for the chosen unitary is strictly below the finite permutation minimum.",
+      "dependencies": "This clause uses the finite permutation domain, the spectral norm and the fixed pointwise unitary cost. A proof on the site must also identify the exact coefficient in its mathematical explanation.",
+      "hypotheses": "Both vectors belong to the witness dimension, and the same witness unitary is used for all permutations.",
+      "nonvacuity": "The sharply smaller trials cannot be removed by choosing a different permutation, since the witness inequality is strict for the finite minimizing permutation as well.",
+      "quantifiers": "Every strictly smaller real coefficient must admit a positive dimension, two coordinate vectors and one unitary matrix that together refute its bound for every permutation.",
+      "scope_and_credit": "Page nine asks for the smallest uniform constant. The manuscript expands leastness into a separate witness clause and explicitly asks the eventual answer to give the exact value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5be8bb1f1372f689919eb19624ecf30ca8331a8ce68b858b5efae2c1d7c9005",
+  "repository": "lean4human/L4H-20261212-024613-6B42-OptimalSpectralMatchingConstantForNormalMatrices",
+  "reviewer_operation": "site-review-ymY_2TVoMPmDNn-_f-DvVwHtpWkJKuNaKXFczvRT--8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper’s first section defines the norm and Hadamard product and gives the comparison. Section five specifies the complex coordinate difference family and separately asks for the least coefficient, with the earlier upper bound recorded in its table. The frozen manuscript and its translations retain each hypothesis, the uniform bound and the strict witness formulation of optimality. The existential Lean proposition validates the characterization of the least coefficient. The explicit numerical identification required by the manuscript must be present in the eventual answer. The paper records Townsend as a compilation and credits Li’s earlier broader question. The original proposer of the exact coefficient question is undetermined in the fixed evidence.",
+  "source_digest": "3b470894f9765a50efd3dc8d4fff7bfd1dd6aa77cfccab39a41ea0afdfe73cc4",
+  "target_id": "proposition"
+}

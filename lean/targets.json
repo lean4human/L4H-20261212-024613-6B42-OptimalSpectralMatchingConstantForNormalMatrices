@@ -24,6 +24,30 @@
           "value": "这一最佳系数衡量复正规矩阵的特征值在最佳匹配下，相对于矩阵算子范数扰动可发生多大的偏移。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included. Coordinate differences and unitary costs can vanish. A minimizing permutation need not be unique and sharpness witnesses can vary with the lower trial coefficient.",
+        "correspondence": {
+          "conclusion": "One coefficient works in every dimension and every instance. Each strictly smaller real coefficient is refuted by an instance. The eventual written answer must give the exact coefficient.",
+          "correspondence": "The permutation supported matrix computes the maximum matched modulus. The pointwise unitary bound implements the unitary minimum by compact attainment, with coefficient positivity forced in dimension one.",
+          "definitions": "The coordinate difference matrix, the entrywise Hadamard product, the Euclidean operator norm, the full permutation group and the full complex unitary group carry the same meanings in the manuscript and in Lean.",
+          "hypotheses": "The dimension is positive and both lists have arbitrary complex coordinates. A strict rank constraint is absent and repeated coordinates are allowed.",
+          "reviewer": "site-review-ymY_2TVoMPmDNn-_f-DvVwHtpWkJKuNaKXFczvRT--8",
+          "scope": "This is the exact constant for complex coordinate difference matrices with the spectral norm in Problem One. The neighboring rank two questions permit arbitrary rank two matrices and ask for the existence of uniform coefficients.",
+          "source_statement": "Section five on printed page nine of the September preprint explicitly asks for the smallest uniform coefficient in Equation One dot Three, given on printed page two."
+        },
+        "dependencies": "Target imports Mathlib. The proof of source correspondence uses the finite permutation minimum, invariance of the Euclidean operator norm under column permutations, and compactness of the unitary group.",
+        "domains": "The real coefficient and its challengers range over the reals. The positive integer dimensions, complex vectors, unitary matrices and finite permutations agree with the frozen statement.",
+        "evidence": {
+          "audit_sha256": "38af6cafe47c0036edb482f72a15a0ba7dcf2142574e6f6817dcadd27e1cea0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5be8bb1f1372f689919eb19624ecf30ca8331a8ce68b858b5efae2c1d7c9005"
+        },
+        "nonvacuity": "Positive dimension gives unit vectors and the identity gives both a unitary matrix and a permutation. Distinct scalar coordinates already force a coefficient of at least one.",
+        "preparer": "site-publication-9b9c721b68cc9f6e8057734a07c37c78908d065e",
+        "reviewer": "site-review-ymY_2TVoMPmDNn-_f-DvVwHtpWkJKuNaKXFczvRT--8",
+        "source_sha256": "3b470894f9765a50efd3dc8d4fff7bfd1dd6aa77cfccab39a41ea0afdfe73cc4",
+        "target_digest": "3ea6055f9e332f743e59138f970c61d80ad4d1132b6ed672c7a625e0db9f62b0"
+      },
       "source": {
         "authors": [
           "Lei-Hong Zhang",
@@ -35,7 +59,7 @@
         "revision": "9b9c721b68cc9f6e8057734a07c37c78908d065e",
         "sha256": "3b470894f9765a50efd3dc8d4fff7bfd1dd6aa77cfccab39a41ea0afdfe73cc4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ea6055f9e332f743e59138f970c61d80ad4d1132b6ed672c7a625e0db9f62b0"
     }
   }
